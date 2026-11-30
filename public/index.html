@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stayline – Hotel Booking System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4fa;--card:#fff;--ink:#14163a;--mut:#6b6f93;--line:#e3e6f2;--ind:#2b2f7e;--ind2:#4a4fc4;--amb:#ffb454;--ok:#13875a;--bad:#d23b4a;--r:18px}
+*{box-sizing:border-box;margin:0}
+body{font:400 1rem/1.5 "DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px}
+h1,h2,h3,.num,.big{font-family:Sora,sans-serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1180px;margin:0 auto;position:relative;z-index:2}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.2rem Sora;color:#fff}
+.logo svg{width:30px;height:30px}
+nav.tabs{display:flex;gap:6px}
+nav button{background:none;border:0;color:#c9cbf5;padding:8px 14px;border-radius:99px;font-weight:500}
+nav button.on{background:#fff;color:var(--ind);font-weight:700}
+@media(max-width:760px){
+ nav.tabs{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:var(--ind);border-radius:20px;padding:6px;justify-content:space-around;box-shadow:0 10px 30px #14163a55;z-index:20}
+ nav button{padding:10px 8px;font-size:.82rem;flex:1}
+}
+.hero{background:radial-gradient(900px 400px at 85% -10%,#6a5be2 0,transparent 60%),radial-gradient(700px 400px at 0 110%,#ff9e5e55 0,transparent 60%),var(--ind);color:#fff;padding-bottom:70px;border-radius:0 0 36px 36px}
+.hero .in{max-width:1180px;margin:0 auto;padding:26px 20px 0}
+.hero h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.1;font-weight:800;max-width:15ch}
+.hero p{color:#c9cbf5;margin-top:12px;max-width:46ch}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.finder{background:var(--card);color:var(--ink);border-radius:var(--r);padding:16px;margin:-44px auto 0;max-width:1140px;box-shadow:0 18px 50px #14163a22;position:relative;z-index:3;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--mut);font-weight:500}
+input,select{font:inherit;color:var(--ink);padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;min-width:0}
+.btn{background:var(--ind2);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:700}
+.btn:hover{background:var(--ind)}
+.btn.sm{padding:8px 12px;font-size:.85rem;border-radius:10px}
+.btn.ghost{background:#eef0fb;color:var(--ind)}.btn.ghost:hover{background:#e0e3f8}
+.btn.red{background:#fdebed;color:var(--bad)}
+.who{max-width:1140px;margin:12px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+section{display:none}section.on{display:block}
+.sub{margin:34px 0 14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sub h2{font-size:1.4rem}.sub span{color:var(--mut);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.room{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 4px 18px #14163a0f;display:flex;flex-direction:column}
+.room .hd{padding:18px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;min-height:104px}
+.num{font-size:2.3rem;font-weight:800;line-height:1}
+.chip{font-size:.78rem;font-weight:700;background:#ffffff30;padding:4px 10px;border-radius:99px}
+.t-Standard{background:linear-gradient(135deg,#3b6fd4,#6aa2f0)}.t-Deluxe{background:linear-gradient(135deg,#0d8a8a,#4fc7b0)}
+.t-Suite{background:linear-gradient(135deg,#5b3fc4,#a06cf0)}.t-Presidential{background:linear-gradient(135deg,#c2641b,#ffb454)}.t-Family{background:linear-gradient(135deg,#2f8f4e,#8fd16a)}
+.room .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.room h3{font-size:1.05rem}.room small,.mut{color:var(--mut)}
+.room .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;gap:8px}
+.price{font:800 1.3rem Sora}.price small{font:400 .8rem "DM Sans";margin-left:3px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.f{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:7px 14px;font-weight:500;color:var(--mut)}
+.f.on{background:var(--ind);border-color:var(--ind);color:#fff}
+.st{font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.confirmed,.scheduled{background:#fff1d8;color:#9a5b00}.checked_in,.in_progress{background:#dfe6ff;color:#2b3fb8}
+.checked_out,.completed{background:#dcf5e8;color:var(--ok)}.cancelled{background:#fdebed;color:var(--bad)}
+.bk{background:var(--card);border-radius:var(--r);padding:16px 18px;box-shadow:0 4px 18px #14163a0f;display:flex;flex-direction:column;gap:8px}
+.bk .l{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.bk .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.dates{font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.kpi{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:0 4px 18px #14163a0f;display:flex;align-items:center;gap:18px}
+.big{font-size:2.4rem;font-weight:800;color:var(--ind2);line-height:1}
+.donut{width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 1rem Sora}
+.donut i{width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal}
+.card{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:0 4px 18px #14163a0f;margin-top:16px}
+.card h3{margin-bottom:14px}
+.ob{display:grid;grid-template-columns:minmax(120px,200px) 1fr 52px;gap:12px;align-items:center;padding:7px 0}
+.track{height:12px;background:#eceffa;border-radius:99px;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,var(--ind2),var(--amb));border-radius:99px}
+.rev{display:flex;gap:14px;align-items:flex-end;height:190px;overflow-x:auto;padding-top:10px}
+.col{flex:1;min-width:76px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.col i{width:100%;max-width:56px;background:linear-gradient(var(--ind2),#7e84ee);border-radius:10px 10px 4px 4px;display:block}
+.col b{font-size:.8rem}.col small{color:var(--mut)}
+.empty{background:var(--card);border:1.5px dashed var(--line);border-radius:var(--r);padding:30px;text-align:center;color:var(--mut)}
+dialog{border:0;border-radius:var(--r);padding:22px;width:min(92vw,400px);box-shadow:0 30px 80px #14163a66}
+dialog::backdrop{background:#14163a88}
+dialog form{display:flex;flex-direction:column;gap:12px}
+#msg{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;display:none;max-width:92vw;z-index:50;font-weight:500}
+#msg.err{background:var(--bad)}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:pop .18s ease-out}@keyframes pop{from{transform:scale(.96);opacity:0}}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="top">
+    <div class="logo"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#ffb454"/><path d="M8 22V12l8-5 8 5v10h-5v-6h-6v6z" fill="#2b2f7e"/></svg>Stayline</div>
+    <nav class="tabs" id="nav">
+      <button data-t="search" class="on">Номера</button><button data-t="bookings">Брони</button><button data-t="hk">Уборка</button><button data-t="stats">Аналитика</button>
+    </nav>
+  </div>
+  <div class="in">
+    <h1>Номер в любом городе сети</h1>
+    <p>Свободные номера, брони, заезды и уборка в одном месте.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="search" class="on">
+    <div class="finder">
+      <label>Заезд<input type="date" id="ci"></label>
+      <label>Выезд<input type="date" id="co"></label>
+      <label>Город<select id="city"><option value="">Все города</option></select></label>
+      <label>Цена до, $<input type="number" id="mp" placeholder="150"></label>
+      <button class="btn" onclick="search()">Найти номера</button>
+    </div>
+    <div class="who">
+      <label>Кто бронирует<select id="guest"></select></label>
+      <label>Промокод<select id="promo"><option value="">Без промокода</option></select></label>
+    </div>
+    <div class="sub"><h2>Свободные номера</h2><span id="found"></span></div>
+    <div id="rooms" class="grid"><div class="empty" style="grid-column:1/-1">Выбери даты и нажми «Найти номера».</div></div>
+  </section>
+
+  <section id="bookings">
+    <div class="sub"><h2>Брони</h2></div>
+    <div class="chips" id="bf"></div>
+    <div id="bk" class="grid"></div>
+  </section>
+
+  <section id="hk">
+    <div class="sub"><h2>Уборка номеров</h2></div>
+    <div id="hkt" class="grid"></div>
+  </section>
+
+  <section id="stats">
+    <div class="sub"><h2>Аналитика сети</h2></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card"><h3>Заполняемость по отелям</h3><div id="occ"></div></div>
+    <div class="card"><h3>Оплаты по месяцам</h3><div id="rev" class="rev"></div></div>
+  </section>
+</main>
+
+<dialog id="dlg"><form method="dialog">
+  <h3>Добавить услугу в счёт</h3>
+  <label>Услуга<select id="svc"></select></label>
+  <label>Количество<input type="number" id="qty" value="1" min="1"></label>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" value="x">Отмена</button><button class="btn" id="svcok" value="ok">Добавить</button></div>
+</form></dialog>
+<div id="msg"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const RU = {confirmed:'Подтверждена',checked_in:'Проживает',checked_out:'Выехал',cancelled:'Отменена',scheduled:'Запланирована',in_progress:'В работе',completed:'Готово'};
+let L = {}, BK = [], filter = 'all', svcBooking = null;
+const money = v => v == null ? '—' : '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits: 2});
+const st = s => `<span class="st ${s}">${RU[s] || s}</span>`;
+const empty = t => `<div class="empty" style="grid-column:1/-1">${t}</div>`;
+function toast(t, err) { const m = $('msg'); m.textContent = t; m.className = err ? 'err' : ''; m.style.display = 'block'; setTimeout(() => m.style.display = 'none', 3500); }
+async function api(url, method = 'GET', body) {
+  const r = await fetch(url, {method, headers: {'Content-Type': 'application/json'}, body: body && JSON.stringify(body)});
+  const j = await r.json(); if (!r.ok) throw new Error(j.error); return j;
+}
+const run = async fn => { try { await fn(); } catch (e) { toast(e.message, true); } };
+
+$('nav').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('nav button,section').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); $(b.dataset.t).classList.add('on'); scrollTo({top: 0});
+  ({bookings: loadBookings, hk: loadHK, stats: loadStats})[b.dataset.t]?.();
+};
+
+async function init() {
+  const d = new Date(), f = x => x.toISOString().slice(0, 10);
+  $('ci').value = f(d); d.setDate(d.getDate() + 3); $('co').value = f(d);
+  L = await api('/api/lookups');
+  [...new Set(L.hotels.map(h => h.city))].forEach(c => $('city').add(new Option(c, c)));
+  L.guests.forEach(g => $('guest').add(new Option(g.name, g.guest_id)));
+  L.discounts.forEach(x => $('promo').add(new Option(x.code + ': ' + x.description, x.code)));
+  L.services.forEach(s => $('svc').add(new Option(`${s.name} (${money(s.price)})`, s.service_id)));
+  search();
+}
+
+const search = () => run(async () => {
+  const p = new URLSearchParams({check_in: $('ci').value, check_out: $('co').value, city: $('city').value, max_price: $('mp').value});
+  const rows = await api('/api/rooms/available?' + p);
+  const n = Math.max(1, Math.round((new Date($('co').value) - new Date($('ci').value)) / 864e5));
+  $('found').textContent = rows.length ? `Найдено: ${rows.length}, ночей: ${n}` : '';
+  $('rooms').innerHTML = rows.length ? rows.map(r => `
+    <article class="room"><div class="hd t-${r.type}"><span class="num">${r.room_number}</span><span class="chip">${r.type}</span></div>
+    <div class="bd"><h3>${r.hotel}</h3><small>${r.city}, до ${r.max_occupancy} гостей</small>
+    <div class="ft"><div><span class="price">${money(r.base_price)}<small>за ночь</small></span><small class="mut" style="display:block">Всего: ${money(r.base_price * n)}</small></div>
+    <button class="btn sm" onclick="book(${r.room_id})">Забронировать</button></div></div></article>`).join('')
+    : empty('На эти даты ничего не найдено. Попробуй другие даты или город.');
+});
+const book = id => run(async () => {
+  const b = await api('/api/bookings', 'POST', {room_id: id, guest_id: $('guest').value, check_in: $('ci').value, check_out: $('co').value, discount_code: $('promo').value || null});
+  toast(`Бронь №${b.booking_id} создана на сумму ${money(b.total_amount)}`); search();
+});
+
+const loadBookings = () => run(async () => { BK = await api('/api/bookings'); drawBookings(); });
+function drawBookings() {
+  const keys = ['all', 'confirmed', 'checked_in', 'checked_out', 'cancelled'];
+  $('bf').innerHTML = keys.map(k => `<button class="f ${k === filter ? 'on' : ''}" onclick="filter='${k}';drawBookings()">${k === 'all' ? 'Все' : RU[k]}</button>`).join('');
+  const rows = BK.filter(b => filter === 'all' || b.status === filter);
+  $('bk').innerHTML = rows.length ? rows.map(r => `
+    <article class="bk"><div class="l"><b class="big" style="font-size:1.2rem;color:var(--ink)">№${r.booking_id}</b>${st(r.status)}</div>
+    <div><b>${r.guest}</b></div><small class="mut">${r.hotel}, номер ${r.room_number} (${r.room_type})</small>
+    <div class="dates">${r.check_in_date} – ${r.check_out_date}</div>
+    <div class="l"><span class="price" style="font-size:1.1rem">${money(r.total_amount)}</span></div>
+    <div class="acts">${({
+      confirmed: `<button class="btn sm" onclick="act(${r.booking_id},'checkin')">Заселить</button><button class="btn sm red" onclick="act(${r.booking_id},'cancel')">Отменить</button>`,
+      checked_in: `<button class="btn sm" onclick="act(${r.booking_id},'checkout')">Выселить</button><button class="btn sm ghost" onclick="openSvc(${r.booking_id})">Добавить услугу</button>`})[r.status] || ''}</div></article>`).join('')
+    : empty('Броней с таким статусом нет.');
+}
+const act = (id, a) => run(async () => { await api(`/api/bookings/${id}/${a}`, 'POST'); toast('Готово'); loadBookings(); });
+const openSvc = id => { svcBooking = id; $('dlg').showModal(); };
+$('dlg').onclose = () => run(async () => {
+  if ($('dlg').returnValue !== 'ok') return;
+  await api(`/api/bookings/${svcBooking}/services`, 'POST', {service_id: $('svc').value, quantity: $('qty').value});
+  toast('Услуга добавлена в счёт'); loadBookings();
+});
+
+const loadHK = () => run(async () => {
+  const rows = await api('/api/housekeeping');
+  $('hkt').innerHTML = rows.length ? rows.map(r => `
+    <article class="bk"><div class="l"><b class="big" style="font-size:1.6rem;color:var(--ink)">${r.room_number}</b>${st(r.status)}</div>
+    <b>${r.hotel}</b><small class="mut">Горничная: ${r.cleaner}. Дата: ${r.cleaning_date}</small>
+    ${r.notes ? `<small>${r.notes}</small>` : ''}
+    <div class="acts">${r.status === 'completed' ? '' : `<button class="btn sm ghost" onclick="hk(${r.housekeeping_id},'in_progress')">В работе</button><button class="btn sm" onclick="hk(${r.housekeeping_id},'completed')">Готово</button>`}</div></article>`).join('')
+    : empty('Задач на уборку пока нет.');
+});
+const hk = (id, status) => run(async () => { await api(`/api/housekeeping/${id}/status`, 'POST', {status}); loadHK(); });
+
+const loadStats = () => run(async () => {
+  const a = await api('/api/analytics'), pct = Number(a.cancel.cancellation_rate_pct);
+  $('kpis').innerHTML = `
+    <div class="kpi"><div class="big">${a.stay.avg_nights ?? '—'}</div><div>Средняя длительность проживания, ночей</div></div>
+    <div class="kpi"><div class="donut" style="background:conic-gradient(var(--bad) ${pct}%,#eceffa 0)"><i>${pct}%</i></div><div>Отмены: ${a.cancel.cancelled_count} из ${a.cancel.total_bookings} броней</div></div>`;
+  $('occ').innerHTML = a.occupancy.map(r => `<div class="ob"><div><b>${r.hotel}</b><br><small class="mut">${r.occupied_rooms} из ${r.total_rooms} номеров занято</small></div><div class="track"><i style="width:${r.occupancy_rate_pct}%"></i></div><b>${r.occupancy_rate_pct}%</b></div>`).join('');
+  const mx = Math.max(1, ...a.revenue.map(r => Number(r.completed || 0)));
+  $('rev').innerHTML = a.revenue.map(r => `<div class="col"><b>${money(r.completed || 0)}</b><i style="height:${Math.max(6, 120 * Number(r.completed || 0) / mx)}px"></i><small>${r.month}</small></div>`).join('') || '<p class="mut">Оплат пока нет.</p>';
+});
+
+init().catch(e => toast('Нет связи с сервером: ' + e.message, true));
+</script>
+</body>
+</html>
