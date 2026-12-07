@@ -1,38 +1,53 @@
 -- ============================================================
--- 01. BASIC QUERIES
+-- BASIC QUERIES
 -- ============================================================
 
--- 1. Барлық қонақүйлер
-SELECT hotel_id, name, city, country, star_rating
+-- Available rooms
+SELECT * FROM v_available_rooms;
+
+-- Occupancy rate by hotel
+SELECT * FROM v_current_occupancy
+ORDER BY occupancy_rate_pct DESC;
+
+-- Hotels in Almaty
+SELECT name, star_rating, address
 FROM hotels
-ORDER BY star_rating DESC, name;
+WHERE city = 'Almaty';
 
--- 2. Бөлме түрлері мен бағалары
-SELECT name, max_occupancy, base_price, description
+-- Hotels with 4+ stars
+SELECT name, city, country, star_rating
+FROM hotels
+WHERE star_rating >= 4
+ORDER BY star_rating DESC;
+
+-- Most expensive room types
+SELECT name, base_price, max_occupancy
 FROM room_types
-ORDER BY base_price;
+ORDER BY base_price DESC;
 
--- 3. Қазақстандық қонақтар
-SELECT guest_id, first_name, last_name, email, phone
-FROM guests
-WHERE nationality = 'Kazakh'
-ORDER BY last_name;
+-- Currently checked-in bookings
+SELECT b.booking_id, g.first_name, g.last_name, r.room_number, h.name AS hotel
+FROM bookings b
+JOIN guests g ON b.guest_id = g.guest_id
+JOIN rooms r ON b.room_id = r.room_id
+JOIN hotels h ON r.hotel_id = h.hotel_id
+WHERE b.status = 'checked_in';
 
--- 4. Grand Almaty Plaza қызметкерлері
-SELECT e.first_name, e.last_name, e.position, d.name AS department
-FROM employees e
-JOIN departments d ON e.department_id = d.department_id
-WHERE e.hotel_id = 1
-ORDER BY d.name, e.last_name;
+-- Bookings in November 2026
+SELECT booking_id, check_in_date, check_out_date, total_amount, status
+FROM bookings
+WHERE check_in_date BETWEEN '2026-11-01' AND '2026-11-30';
 
--- 5. Бөлме статустары бойынша санақ
-SELECT status, COUNT(*) AS room_count
-FROM rooms
-GROUP BY status
-ORDER BY room_count DESC;
+-- Bookings with discount
+SELECT b.booking_id, d.code, d.value, d.discount_type, b.total_amount
+FROM bookings b
+JOIN discounts d ON b.discount_id = d.discount_id
+WHERE b.discount_id IS NOT NULL;
 
--- 6. Белсенді жеңілдіктер
-SELECT code, description, discount_type, value, valid_from, valid_to
-FROM discounts
-WHERE is_active = TRUE
-ORDER BY value DESC;
+-- Guest history
+SELECT * FROM v_guest_history
+ORDER BY total_spent DESC;
+
+-- Revenue by hotel
+SELECT * FROM v_revenue_by_hotel
+ORDER BY total_revenue DESC;
